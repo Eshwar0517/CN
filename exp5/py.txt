@@ -1,0 +1,51 @@
+# Kruskal's Algorithm in Python
+
+def find(parent, i):
+    while parent[i] != i:
+        i = parent[i]
+    return i
+
+def union(parent, u, v):
+    parent[v] = u
+
+# Input
+n = int(input("Enter number of vertices: "))
+print("Enter the cost adjacency matrix:")
+cost = []
+for i in range(n):
+    row = list(map(int, input().split()))
+    cost.append(row)
+
+# Replace 0 with a large value (infinity) except for diagonal
+INF = 999
+for i in range(n):
+    for j in range(n):
+        if cost[i][j] == 0 and i != j:
+            cost[i][j] = INF
+
+parent = [i for i in range(n)]
+ne, mincost = 0, 0
+
+print("The edges of Minimum Cost Spanning Tree are:")
+while ne < n - 1:
+    min_edge = INF
+    a = b = -1
+
+    # Find minimum edge
+    for i in range(n):
+        for j in range(n):
+            if cost[i][j] < min_edge:
+                min_edge = cost[i][j]
+                a, b = i, j
+
+    u, v = find(parent, a), find(parent, b)
+
+    if u != v:
+        print(f"{ne+1}) edge ({a+1}, {b+1}) = {min_edge}")
+        mincost += min_edge
+        union(parent, u, v)
+        ne += 1
+
+    cost[a][b] = cost[b][a] = INF
+
+print("\nMinimum cost =", mincost)

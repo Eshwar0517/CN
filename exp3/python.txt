@@ -1,0 +1,21 @@
+# Sliding Window (no loss) - Python version
+
+w = int(input("Enter window size: "))
+f = int(input("\nEnter no. of frames to transmit: "))
+
+print(f"\nEnter {f} frames: ", end="")
+frames = list(map(int, input().split()))
+
+print("\nWith sliding window protocol the frames will be sent"
+      " in the following manner (assuming no corruption of frames)\n")
+
+print(f"After sending {w} frames at each stage, "
+      "sender waits for the acknowledgement sent by the receiver\n")
+
+for idx, fr in enumerate(frames, start=1):
+    print(fr, end=" ")
+    if idx % w == 0:
+        print("\nAcknowledgement of above frames sent is received by sender\n")
+
+if f % w != 0:
+    print("\nAcknowledgement of above frames sent is received by sender")

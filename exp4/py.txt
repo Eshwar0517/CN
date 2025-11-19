@@ -1,0 +1,66 @@
+# Exp-4: "Dijkstra" (book-style) – choose min-cost among given paths
+
+def read_int(prompt=""):
+    return int(input(prompt).strip())
+
+def read_row(expected):
+    # read a row with 'expected' integers
+    while True:
+        parts = input().split()
+        if len(parts) == expected:
+            return list(map(int, parts))
+        # allow multiple spaces/newlines; re-prompt if count mismatches
+        print(f"Please enter exactly {expected} integers.")
+
+def main():
+    # number of vertices
+    s = read_int("Enter number of vertices: ")
+
+    # cost matrix (1-based indexing like your book)
+    print("Enter the cost matrix")
+    a = [[0]*(s+1)]
+    for _ in range(s):
+        row = read_row(s)
+        a.append([0] + row)
+
+    # source=1, destination=s
+    st, ed = 1, s
+
+    p = read_int("Enter the num of path\n")
+    print("Enter possible paths")
+    paths = []
+    costs = []
+
+    for _ in range(p):
+        # read one path line (e.g., "1 2 4" or "1 4")
+        path = list(map(int, input().split()))
+        # accumulate cost along the path until we reach destination 'ed'
+        cost = 0
+        stp = st
+        for node in path:
+            edp = node
+            cost += a[stp][edp]
+            stp = edp
+            if edp == ed:
+                break
+        paths.append(path)
+        costs.append(cost)
+
+    # find minimum
+    min_idx = 0
+    for i in range(1, len(costs)):
+        if costs[i] < costs[min_idx]:
+            min_idx = i
+
+    print(f"Minimum cost: {costs[min_idx]}")
+    print("Minimum cost path")
+    # print like -->1-->2-->... until reaching 'ed'
+    out = []
+    for node in paths[min_idx]:
+        out.append(f"-->{node}")
+        if node == ed:
+            break
+    print("".join(out))
+
+if __name__ == "__main__":
+    main()

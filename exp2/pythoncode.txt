@@ -1,0 +1,40 @@
+data = input("enter data: ")
+div = input("enter divisor: ")
+
+divlen = len(div)
+datalen = len(data)
+
+div1 = div  # backup of original divisor
+
+data = data + '0' * (divlen - 1)
+
+temp = data[:divlen]
+quot = ""
+
+for i in range(datalen):
+    quot += temp[0]
+    
+    if temp[0] == '0':
+        div = '0' * divlen
+    else:
+        div = div1
+
+    rem = ""
+    for j in range(1, divlen):
+        if temp[j] == div[j]:
+            rem += '0'
+        else:
+            rem += '1'
+    
+    if i + divlen < len(data):
+        rem += data[i + divlen]
+    else:
+        rem += '0'
+    
+    temp = rem
+
+rem = temp
+
+print("\nquotient is:", quot)
+print("remainder is:", rem[:divlen - 1])
+print("final data is:", data[:datalen] + rem[:divlen - 1])
